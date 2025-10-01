@@ -4,21 +4,42 @@ import java.util.Scanner;
 
 public class FullNameApplication {
 
+    public static Scanner nameScanner = new Scanner(System.in);
+
     public static void main(String[] args) {
 
-        Scanner myScanner = new Scanner(System.in);
+        //this is using System.out.print to display questions to user
+        System.out.println("Please enter your name");
+        System.out.print("What is your first name? ");
 
-        System.out.println("What is your first name? ");
-        String firstName = myScanner.nextLine();
+        //this is capturing the answer given for the first name question and storing in firstName variable
+        String firstName = nameScanner.nextLine();
 
-        System.out.println("What is your middle name? ");
-        String middleName = myScanner.nextLine();
 
-        System.out.println("What is your last name? ");
-        String lastName = myScanner.nextLine();
+        System.out.print("What is your middle name? ");
+        String middleName = nameScanner.nextLine();
 
-        System.out.println("What is your prefix? ");
-        String prefix = myScanner.nextLine();
+        System.out.print("What is your last name? ");
+        String lastName = nameScanner.nextLine();
+
+        System.out.print("What is your prefix? ");
+        String suffix = nameScanner.nextLine();
+
+        String fullName = firstName;
+
+       if(!middleName.isEmpty()) {
+           fullName += " " + middleName;
+       }
+
+       fullName += " " + lastName;
+
+       if(!suffix.isEmpty()){
+           fullName += ", " + suffix;
+       }
+
+        System.out.println(fullName);
+
+
 
 
     }
